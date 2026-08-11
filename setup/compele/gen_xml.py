@@ -99,7 +99,7 @@ class GeneraFacturaCompEle(BaseDao):
         numero_factura_modifica = datos_factura_anul['trn_compro']
         num_doc_modificado = et.SubElement(info_nota_credito, "numDocModificado")
         num_doc_modificado.text = "{0}-{1}-{2}".format(numero_factura_modifica[:3],
-                                                       numero_factura_modifica[3:6],numero_factura_modifica[6:])
+                                                       numero_factura_modifica[3:6], numero_factura_modifica[6:])
 
         fecha_emision_doc_sustento = et.SubElement(info_nota_credito, "fechaEmisionDocSustento")
         fecha_emision_doc_sustento.text = datos_factura_anul['trn_fecreg']
@@ -504,6 +504,19 @@ class GeneraFacturaCompEle(BaseDao):
                 base_imponible_impuesto_item.text = str(numeros.roundm2(subtforiva))
                 valor_impuesto_item = et.SubElement(impuesto_item, "valor")
                 valor_impuesto_item.text = "0.00"
+
+        info_adicional = et.SubElement(root, "infoAdicional")
+
+        if cadenas.es_nonulo_novacio(datos_factura['per_email']):
+            info_adicional_item = et.SubElement(info_adicional, "campoAdicional", nombre="Email")  # Email
+            info_adicional_item.text = cadenas.clean_for_rentas(cadenas.strip(datos_factura['per_email']))[0:300]
+
+        if cadenas.es_nonulo_novacio(datos_factura['per_telf']):
+            info_adicional_item = et.SubElement(info_adicional, "campoAdicional", nombre="Teléfono")  # Teléfono
+            info_adicional_item.text = cadenas.clean_for_rentas(cadenas.strip(datos_factura['per_telf']))[0:300]
+
+        info_adicional_item = et.SubElement(info_adicional, "campoAdicional", nombre="RUC Proveedor")  # Teléfono
+        info_adicional_item.text = cadenas.clean_for_rentas(cadenas.strip(ctes_facte.RUC_ACHEL_STUDIO))
 
         xml_str = et.tostring(root, encoding='utf8').decode('utf8')
 

@@ -113,7 +113,7 @@ class GenDataForFacte(BaseDao):
                 alm_razsoc,
                 alm_descri,
                 alm_direcc,
-                alm_repleg,
+                coalesce(alm_repleg,'0') as alm_repleg,
                 alm_email,
                 alm_websit,
                 alm_fono1,

@@ -331,6 +331,12 @@ class GeneraFacturaCompEle(BaseDao):
         dir_matriz = et.SubElement(info_tributaria, "dirMatriz")
         dir_matriz.text = alm_matriz_value
 
+        # Esta seccion es para el regimen RIMPE
+        alm_repleg = datos_alm_matriz['alm_repleg']
+        if alm_repleg is not None and str(alm_repleg).strip() not in ('', '0'):
+            contribuyente_rimpe = et.SubElement(info_tributaria, "contribuyenteRimpe")
+            contribuyente_rimpe.text = str(alm_repleg).strip()
+
         info_factura = et.SubElement(root, "infoFactura")
 
         fecha_emision = et.SubElement(info_factura, "fechaEmision")
